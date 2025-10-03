@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الرئيسية</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/language.js" defer></script>
+  <script src="js/wallet.js" defer></script>
+</head>
+<body>
+  <div class="container"><div id="currencies"><div id="currencyExchange">
+  <h3>تحويل بين العملات</h3>
+  <form id="exchangeForm">
+    <label>من:</label>
+    <select id="fromCurrency" required></select>
+
+    <label>إلى:</label>
+    <select id="toCurrency" required></select>
+
+    <input type="number" id="exchangeAmount" placeholder="المبلغ" required />
+    <button type="submit">تحويل</button>
+  </form>
+</div>
+  <h3>العملات المفضلة:</h3>
+  <ul id="currencyList"></ul>
+</div>
+    <h2 id="welcomeTitle">مرحبًا، <span id="userName"></span></h2>
+    <div id="wallet">
+      <p>الرصيد: <span id="balance">0</span> USD</p>
+      <button onclick="sendMoney()">إرسال أموال</button>
+      <button onclick="receiveMoney()">استلام أموال</button>
+    </div>
+    <div class="lang-switch">
+      <button onclick="setLang('ar')">العربية</button>
+      <button onclick="setLang('en')">English</button>
+    </div>
+    <button onclick="logout()">تسجيل الخروج</button>
+  </div>
+</body>
+</html><a href="dashboard.html">الرئيسية</a>
+<a href="transactions.html">كشف المعاملات</a>
+<a href="payments.html">الدفع الإلكتروني</a><a href="limits.html">إدارة حدود التحويل</a>
+<a href="currencies.html">إدارة العملات</a><a href="exchange-history.html">سجل تحويل العملات</a>
+<a href="exchange-rates.html">إدارة أسعار الصرف</a><button type="button" onclick="reverseCurrencies()">عكس العملات</button><a href="help.html">📘 تعليمات الاستخدام</a>

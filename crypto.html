@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>العملات الرقمية</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/language.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h2>إرسال واستلام العملات الرقمية</h2>
+        <form id="cryptoForm">
+            <select id="cryptoType" required>
+                <option value="">اختر العملة</option>
+                <option>USDT</option>
+                <option>USDC</option>
+                <option>Bitcoin</option>
+                <option>Ethereum</option>
+                <option>XRP</option>
+            </select>
+            <input type="text" id="walletAddress" placeholder="عنوان المحفظة" required />
+            <input type="number" id="cryptoAmount" placeholder="المبلغ" required />
+            <select id="actionType" required>
+                <option value="send">إرسال</option>
+                <option value="receive">استلام</option>
+            </select>
+            <button type="submit">تنفيذ</button>
+        </form>
+        <p><a href="dashboard.html">العودة للرئيسية</a></p>
+    </div>
+
+    <script>
+        document.getElementById("cryptoForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const type = document.getElementById("cryptoType").value;
+            const address = document.getElementById("walletAddress").value;
+            const amount = parseFloat(document.getElementById("cryptoAmount").value);
+            const action = document.getElementById("actionType").value;
+
+            if (confirm(`هل تريد ${action === "send" ? "إرسال" : "استلام"} ${amount} ${type} إلى/من ${address}؟`)) {
+                alert("تم تنفيذ العملية بنجاح");
+                // يمكنك حفظ المعاملة بنفس طريقة wallet.js
+            }
+        });
+    </script>
+</body>
+</html><a href="dashboard.html">الرئيسية</a>
+<a href="transactions.html">كشف المعاملات</a>
+<a href="payments.html">الدفع الإلكتروني</a>

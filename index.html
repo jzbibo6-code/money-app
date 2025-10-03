@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/language.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h2 id="loginTitle">تسجيل الدخول</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="اسم المستخدم" required />
+      <input type="password" id="password" placeholder="كلمة المرور" required />
+      <button type="submit">دخول</button>
+    </form>
+    <p><a href="register.html">إنشاء حساب جديد</a></p>
+    <div class="lang-switch">
+      <button onclick="setLang('ar')">العربية</button>
+      <button onclick="setLang('en')">English</button>
+    </div>
+  </div>
+</body>
+</html>

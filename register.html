@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إنشاء حساب</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/language.js" defer></script>
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h2 id="registerTitle">إنشاء حساب جديد</h2>
+        <form id="registerForm">
+            <input type="text" id="fullName" placeholder="الاسم الكامل" required />
+            <input type="email" id="email" placeholder="البريد الإلكتروني" required />
+            <input type="password" id="newPassword" placeholder="كلمة المرور" required />
+            <select id="idType" required>
+                <option value="">نوع الوثيقة</option>
+                <option>هوية شخصية</option>
+                <option>جواز سفر</option>
+                <option>بطاقة إقامة</option>
+                <option>شهادة سواقة</option>
+            </select>
+            <input type="file" id="idImage" accept="image/*" required />
+            <button type="submit">إنشاء الحساب</button>
+        </form>
+        <p><a href="index.html">العودة لتسجيل الدخول</a></p>
+        <div class="lang-switch">
+            <button onclick="setLang('ar')">العربية</button>
+            <button onclick="setLang('en')">English</button>
+        </div>
+    </div>
+</body>
+</html>

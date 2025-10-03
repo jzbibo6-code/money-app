@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إدارة العملات</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/language.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h2>إدارة العملات المفضلة</h2>
+        <form id="currencyForm">
+            <p>العملة الأساسية: العملة المحلية</p>
+            <p>العملة الثانية: الدولار الأمريكي (USD)</p>
+            <label>اختر عملتين إضافيتين:</label>
+            <select id="currency1" required>
+                <option value="">اختر العملة الأولى</option>
+                <option>EUR</option>
+                <option>GBP</option>
+                <option>TRY</option>
+                <option>SAR</option>
+                <option>AED</option>
+            </select>
+            <select id="currency2" required>
+                <option value="">اختر العملة الثانية</option>
+                <option>EUR</option>
+                <option>GBP</option>
+                <option>TRY</option>
+                <option>SAR</option>
+                <option>AED</option>
+            </select>
+            <button type="submit">حفظ العملات</button>
+        </form>
+        <p><a href="dashboard.html">العودة للرئيسية</a></p>
+    </div>
+
+    <script>
+        document.getElementById("currencyForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const currency1 = document.getElementById("currency1").value;
+            const currency2 = document.getElementById("currency2").value;
+
+            if (currency1 === currency2) {
+                alert("يرجى اختيار عملتين مختلفتين");
+                return;
+            }
+
+            const selected = ["LOCAL", "USD", currency1, currency2];
+            localStorage.setItem("preferredCurrencies", JSON.stringify(selected));
+            alert("تم حفظ العملات المفضلة");
+        });
+
+        window.onload = function () {
+            const saved = JSON.parse(localStorage.getItem("preferredCurrencies"));
+            if (saved && saved.length === 4) {
+                document.getElementById("currency1").value = saved[2];
+                document.getElementById("currency2").value = saved[3];
+            }
+        };
+    </script>
+</body>
+</html>

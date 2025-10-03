@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إدارة حدود التحويل</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/language.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h2>إدارة الحد الأقصى للتحويلات</h2>
+        <form id="limitForm">
+            <label for="dailyLimit">الحد الأقصى اليومي (USD)</label>
+            <input type="number" id="dailyLimit" placeholder="مثال: 5000" required />
+            <label for="monthlyLimit">الحد الأقصى الشهري (USD)</label>
+            <input type="number" id="monthlyLimit" placeholder="مثال: 20000" required />
+            <button type="submit">حفظ الحدود</button>
+        </form>
+        <p><a href="dashboard.html">العودة للرئيسية</a></p>
+    </div>
+
+    <script>
+        document.getElementById("limitForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const daily = parseFloat(document.getElementById("dailyLimit").value);
+            const monthly = parseFloat(document.getElementById("monthlyLimit").value);
+
+            const limits = { daily, monthly };
+            localStorage.setItem("transferLimits", JSON.stringify(limits));
+            alert("تم حفظ الحدود بنجاح");
+        });
+
+        window.onload = function () {
+            const limits = JSON.parse(localStorage.getItem("transferLimits"));
+            if (limits) {
+                document.getElementById("dailyLimit").value = limits.daily;
+                document.getElementById("monthlyLimit").value = limits.monthly;
+            }
+        };
+    </script>
+</body>
+</html>
